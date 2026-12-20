@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101114">
+  <title>Road Eye | Pothole Detection</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Road Eye home">
+      <span class="brand-mark">RE</span>
+      <span>ROAD <b>EYE</b><small>AI ROAD MONITORING</small></span>
+    </a>
+    <div class="system-state"><span class="status-dot"></span><span id="system-status">SYSTEM STANDBY</span></div>
+  </header>
+
+  <main class="page">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">ROAD EYE / CONTROL PANEL</p>
+        <h1>Road monitoring<br><span>dashboard.</span></h1>
+        <p class="subtext">Live camera monitoring and AI-assisted pothole detection.</p>
+      </div>
+      <div class="clock-card">
+        <span class="muted-label">LOCAL TIME</span>
+        <strong id="clock">--:--:--</strong>
+        <span id="date" class="muted-label">Loading date…</span>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Detection statistics">
+      <article class="stat-card">
+        <span class="stat-label">POTHOLES DETECTED</span>
+        <strong id="pothole-count">0</strong>
+        <span class="stat-note">This session</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">CAMERA STATUS</span>
+        <strong class="stat-word" id="camera-status">Offline</strong>
+        <span class="stat-note">ESP32-CAM connection</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">AI MODEL</span>
+        <strong class="stat-word" id="model-status">Not loaded</strong>
+        <span class="stat-note">YOLOv8 Nano / ONNX</span>
+      </article>
+    </section>
+
+    <section class="workspace">
+      <article class="panel camera-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">01 / CAMERA INPUT</p><h2>Live camera</h2></div>
+          <span class="pill offline" id="camera-pill">DISCONNECTED</span>
+        </div>
+        <div class="camera-view" id="camera-view">
+          <div class="camera-placeholder" id="camera-placeholder">
+            <div class="camera-icon">◉</div>
+            <strong>No camera connected</strong>
+            <p>Connect the ESP32-CAM stream to view the road here.</p>
+          </div>
+          <img id="camera-feed" alt="ESP32-CAM live feed" hidden>
+        </div>
+        <form id="camera-form" class="connect-form">
+          <label for="camera-url">ESP32-CAM stream URL</label>
+          <div class="input-row">
+            <input id="camera-url" type="url" placeholder="http://192.168.4.1/stream" autocomplete="url">
+            <button type="submit" class="primary-btn">Connect</button>
+          </div>
+          <p class="helper" id="camera-message">Camera connection is not configured yet.</p>
+        </form>
+      </article>
+
+      <article class="panel detection-panel">
+        <div class="panel-heading">
+          <div><p class="eyebrow">02 / AI ANALYSIS</p><h2>Detection results</h2></div>
+          <span class="pill waiting" id="ai-pill">NOT READY</span>
+        </div>
+        <div class="detection-empty">
+          <div class="target-icon">⌖</div>
+          <strong>AI detection not active</strong>
+          <p>The trained pothole model will appear here after we connect ONNX Runtime Web.</p>
+        </div>
+        <div class="detection-details">
+          <div><span>DETECTION CLASS</span><b>Pothole</b></div>
+          <div><span>MODEL</span><b>YOLOv8 Nano</b></div>
+          <div><span>INFERENCE</span><b>Not running</b></div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel records-panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">03 / SESSION LOG</p><h2>Detection records</h2></div>
+        <button class="secondary-btn" id="clear-records" type="button">Clear records</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>TIME</th><th>RESULT</th><th>CONFIDENCE</th><th>STATUS</th></tr></thead>
+          <tbody id="records-body"><tr class="empty-row"><td colspan="4">No detections recorded yet.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer><span>ROAD EYE</span><span>Prototype dashboard · AI results are not active yet</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
