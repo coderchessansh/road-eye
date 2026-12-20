@@ -60,8 +60,15 @@
             <strong>No camera connected</strong>
             <p>Connect the ESP32-CAM stream to view the road here.</p>
           </div>
+          <video id="phone-camera" autoplay playsinline muted hidden></video>
           <img id="camera-feed" alt="ESP32-CAM live feed" hidden>
         </div>
+        <div class="phone-test">
+          <button type="button" class="primary-btn" id="start-phone-camera">Use phone camera</button>
+          <button type="button" class="secondary-btn" id="stop-phone-camera" disabled>Stop camera</button>
+          <p class="helper">Temporary test mode. Open this site over HTTPS and allow camera permission.</p>
+        </div>
+        <div class="source-divider"><span>OR CONNECT ESP32-CAM LATER</span></div>
         <form id="camera-form" class="connect-form">
           <label for="camera-url">ESP32-CAM stream URL</label>
           <div class="input-row">
