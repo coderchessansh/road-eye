@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#101114">
   <title>Road Eye | Pothole Detection</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
 </head>
 <body>
   <header class="topbar">
@@ -43,7 +44,7 @@
       </article>
       <article class="stat-card">
         <span class="stat-label">AI MODEL</span>
-        <strong class="stat-word" id="model-status">Not loaded</strong>
+        <strong class="stat-word" id="model-status">Loading…</strong>
         <span class="stat-note">YOLOv8 Nano / ONNX</span>
       </article>
     </section>
@@ -58,15 +59,16 @@
           <div class="camera-placeholder" id="camera-placeholder">
             <div class="camera-icon">◉</div>
             <strong>No camera connected</strong>
-            <p>Connect the ESP32-CAM stream to view the road here.</p>
+            <p>Connect a camera to view the road here.</p>
           </div>
           <video id="phone-camera" autoplay playsinline muted hidden></video>
+          <canvas id="detection-overlay" aria-label="Camera image with pothole detection boxes"></canvas>
           <img id="camera-feed" alt="ESP32-CAM live feed" hidden>
         </div>
         <div class="phone-test">
           <button type="button" class="primary-btn" id="start-phone-camera">Use phone camera</button>
           <button type="button" class="secondary-btn" id="stop-phone-camera" disabled>Stop camera</button>
-          <p class="helper">Temporary test mode. Open this site over HTTPS and allow camera permission.</p>
+          <p class="helper">Phone camera test. Allow camera permission when asked.</p>
         </div>
         <div class="source-divider"><span>OR CONNECT ESP32-CAM LATER</span></div>
         <form id="camera-form" class="connect-form">
@@ -82,17 +84,18 @@
       <article class="panel detection-panel">
         <div class="panel-heading">
           <div><p class="eyebrow">02 / AI ANALYSIS</p><h2>Detection results</h2></div>
-          <span class="pill waiting" id="ai-pill">NOT READY</span>
+          <span class="pill waiting" id="ai-pill">LOADING MODEL</span>
         </div>
-        <div class="detection-empty">
+        <div class="detection-empty" id="ai-result-panel">
           <div class="target-icon">⌖</div>
-          <strong>AI detection not active</strong>
-          <p>The trained pothole model will appear here after we connect ONNX Runtime Web.</p>
+          <strong id="ai-result-title">Loading Road Eye model…</strong>
+          <p id="ai-result-message">The browser is preparing the ONNX model.</p>
         </div>
         <div class="detection-details">
           <div><span>DETECTION CLASS</span><b>Pothole</b></div>
           <div><span>MODEL</span><b>YOLOv8 Nano</b></div>
-          <div><span>INFERENCE</span><b>Not running</b></div>
+          <div><span>INFERENCE</span><b id="inference-status">Waiting</b></div>
+          <div><span>CONFIDENCE THRESHOLD</span><b>25%</b></div>
         </div>
       </article>
     </section>
@@ -110,7 +113,7 @@
       </div>
     </section>
 
-    <footer><span>ROAD EYE</span><span>Prototype dashboard · AI results are not active yet</span></footer>
+    <footer><span>ROAD EYE</span><span>Prototype dashboard · AI results require real-world validation</span></footer>
   </main>
   <script src="script.js"></script>
 </body>
